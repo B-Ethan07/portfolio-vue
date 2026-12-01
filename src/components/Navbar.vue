@@ -4,7 +4,7 @@ import { useI18n } from 'vue-i18n'
 import { useTheme } from '@/composables/useTheme'
 
 const { t, locale } = useI18n()
-const { theme, toggleTheme } = useTheme()
+useTheme()
 const scrolled = ref(false)
 const menuOpen = ref(false)
 
@@ -46,10 +46,6 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
       <button class="theme-toggle lang-toggle" @click="toggleLang" :aria-label="t('nav.switchLang')"
         :title="t('nav.switchLang')">
         {{ locale === 'fr' ? 'EN' : 'FR' }}
-      </button>
-      <button class="theme-toggle" @click="toggleTheme"
-        :aria-label="theme === 'dark' ? t('nav.themeToLight') : t('nav.themeToDark')" :aria-pressed="theme === 'dark'">
-        <i :class="theme === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon'"></i>
       </button>
       <button class="burger" @click="menuOpen = !menuOpen" :aria-expanded="menuOpen" :aria-label="t('nav.menu')">
         <span></span><span></span><span></span>
