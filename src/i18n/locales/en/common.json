@@ -61,6 +61,8 @@
     "host": "ship",
     "placeholder": "type a command…",
     "welcome": "Welcome aboard.",
+    "introTitle": "What is this terminal for?",
+    "introText": "Explore my work, clients, technologies, and background.",
     "available": "Available commands:",
     "unknown": "unknown command: {cmd} (try “help”)",
     "hireMe": [

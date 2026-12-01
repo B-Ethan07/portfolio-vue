@@ -72,8 +72,9 @@ onBeforeUnmount(() => clearTimeout(glitchTimer))
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    background: var(--surface);
-    border: 1px solid var(--border-md);
+    background: rgba(30, 16, 64, 0.35);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(167, 139, 250, 0.18);
     border-radius: 16px;
 }
 

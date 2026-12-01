@@ -7,7 +7,7 @@ import SkillsTerminal from '@/components/SkillsTerminal.vue'
 import ShipScreen from '@/components/ShipScreen.vue'
 
 const { t } = useI18n()
-const { raw, str, strs } = useMessages()
+const { raw, str } = useMessages()
 
 const skills = computed(() =>
     raw('hero.skills').map(s => ({ title: str(s.title), detail: str(s.detail) })),
@@ -83,7 +83,6 @@ const reviews = computed(() =>
         return {
             ...base,
             status: str(m.status),
-            highlights: strs(m.highlights),
             excerpt: str(m.excerpt),
             text: str(m.text),
         }
@@ -122,15 +121,52 @@ onUnmounted(() => {
 
 <template>
     <div id="hero-section-outer">
+        <!-- Écran 1 : qui je suis + avis + aperçu des projets -->
         <section id="hero" class="page-section">
-            <!-- Gauche : qui je suis, ce que je fais -->
             <div class="hero-left">
                 <p class="hero-tag">{{ t('hero.tag') }}</p>
 
                 <h1 class="hero-name">Ethan Boulard</h1>
                 <p class="hero-pitch">{{ t('hero.pitch') }}</p>
 
-                <SkillsTerminal :skills="skills" />
+                <!-- Avis compact -->
+                <section v-if="review" class="reviews" :aria-label="t('hero.reviewsAria')">
+                    <Transition name="fade" mode="out-in">
+                        <figure :key="rev" class="review">
+                            <blockquote class="review-text">{{ shownText }}</blockquote>
+
+                            <figcaption class="review-who">
+                                <span class="review-avatar" aria-hidden="true">{{ initials(review.name) }}</span>
+                                <span class="review-id">
+                                    <strong>{{ review.name }}</strong>
+                                    <span class="review-status">{{ review.status }}</span>
+                                </span>
+
+                                <button v-if="hasMore" type="button" class="review-more" @click="open = true">
+                                    {{ t('hero.readFull') }}
+                                </button>
+
+                                <component :is="review.url ? 'a' : 'span'" class="review-source"
+                                    :href="review.url || undefined" :target="review.url ? '_blank' : undefined"
+                                    :rel="review.url ? 'noopener noreferrer' : undefined">
+                                    <i v-if="review.source === 'LinkedIn'" class="fa-brands fa-linkedin"
+                                        aria-hidden="true"></i>
+                                    {{ review.source }}
+                                </component>
+
+                                <div v-if="reviews.length > 1" class="review-nav">
+                                    <button type="button" :aria-label="t('hero.prev')" @click="goRev(rev - 1)">
+                                        <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+                                    </button>
+                                    <span>{{ rev + 1 }}/{{ reviews.length }}</span>
+                                    <button type="button" :aria-label="t('hero.next')" @click="goRev(rev + 1)">
+                                        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                            </figcaption>
+                        </figure>
+                    </Transition>
+                </section>
 
                 <div class="hero-cta force-dark">
                     <RouterLink to="/projects" class="btn-ghost">
@@ -142,7 +178,6 @@ onUnmounted(() => {
                 </div>
             </div>
 
-            <!-- Droite : écran des projets + avis -->
             <div class="preview">
                 <ShipScreen v-if="projects.length" :projects="projects" :current="current"
                     :label="label(projects[current])" :year="projects[current].year" :title="projects[current].title"
@@ -155,62 +190,17 @@ onUnmounted(() => {
                         </RouterLink>
                     </Transition>
                 </ShipScreen>
+            </div>
+        </section>
 
-                <!-- Avis -->
-                <section v-if="review" class="reviews" :aria-label="t('hero.reviewsAria')">
-                    <div class="reviews-head">
-                        <p class="reviews-label">{{ t('hero.reviewsLabel') }}</p>
-
-                        <span v-if="review.rating" class="review-rating"
-                            :aria-label="t('hero.rating', { n: review.rating })">
-                            <i v-for="n in 5" :key="n"
-                                :class="n <= review.rating ? 'fa-solid fa-star' : 'fa-regular fa-star'"
-                                aria-hidden="true"></i>
-                        </span>
-
-                        <button v-if="hasMore" type="button" class="review-more" @click="open = true">
-                            {{ t('hero.readFull') }}
-                        </button>
-                    </div>
-
-                    <Transition name="fade" mode="out-in">
-                        <figure :key="rev" class="review">
-                            <blockquote class="review-text">{{ shownText }}</blockquote>
-
-                            <figcaption class="review-who">
-                                <span class="review-avatar" aria-hidden="true">{{ initials(review.name) }}</span>
-                                <span class="review-id">
-                                    <strong>{{ review.name }}</strong>
-                                    <span class="review-status">{{ review.status }}</span>
-                                </span>
-
-                                <component :is="review.url ? 'a' : 'span'" class="review-source"
-                                    :href="review.url || undefined" :target="review.url ? '_blank' : undefined"
-                                    :rel="review.url ? 'noopener noreferrer' : undefined">
-                                    <i v-if="review.source === 'LinkedIn'" class="fa-brands fa-linkedin"
-                                        aria-hidden="true"></i>
-                                    {{ review.source }}
-                                </component>
-                            </figcaption>
-                        </figure>
-                    </Transition>
-
-                    <div class="review-foot">
-                        <ul class="review-tags">
-                            <li v-for="tag in review.highlights" :key="tag">{{ tag }}</li>
-                        </ul>
-
-                        <div v-if="reviews.length > 1" class="review-nav">
-                            <button type="button" :aria-label="t('hero.prev')" @click="goRev(rev - 1)">
-                                <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
-                            </button>
-                            <span>{{ rev + 1 }} / {{ reviews.length }}</span>
-                            <button type="button" :aria-label="t('hero.next')" @click="goRev(rev + 1)">
-                                <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
-                            </button>
-                        </div>
-                    </div>
-                </section>
+        <!-- Écran 2 (au scroll) : terminal et présentation -->
+        <section id="hero-more" class="page-section">
+            <aside class="terminal-intro">
+                <h2>{{ t('terminal.introTitle') }}</h2>
+                <p>{{ t('terminal.introText') }}</p>
+            </aside>
+            <div class="more-skills">
+                <SkillsTerminal :skills="skills" />
             </div>
         </section>
     </div>
@@ -245,35 +235,28 @@ onUnmounted(() => {
     border-bottom: 1px solid var(--border);
 }
 
-/* Les deux colonnes ont la même hauteur : haut et bas alignés */
+/* ─── Écran 1 : identité + avis + projets ───────── */
 #hero {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    align-items: stretch;
-    align-content: start;
-    gap: 80px;
+    align-items: center;
+    gap: 96px;
     max-width: 1280px;
     min-height: 100vh;
     min-height: 100svh;
     margin: 0 auto;
-    padding: 176px 48px 80px;
+    padding: 140px 48px 80px;
     background: var(--bg);
 }
 
-/* ─── Gauche ─────────────────────────────── */
 .hero-left {
     display: flex;
     flex-direction: column;
 }
 
-/* Le terminal absorbe la différence de hauteur avec la colonne de droite */
-.hero-left :deep(.term) {
-    flex: 1 1 auto;
-}
-
 .hero-tag {
     align-self: flex-start;
-    margin-bottom: 18px;
+    margin-bottom: 28px;
     padding: 6px 14px;
     font-family: var(--ff-mono);
     font-size: 0.78rem;
@@ -284,7 +267,7 @@ onUnmounted(() => {
 }
 
 .hero-name {
-    margin-bottom: 12px;
+    margin-bottom: 20px;
     font-family: var(--ff-head);
     font-size: clamp(2.2rem, 4.5vw, 3.5rem);
     font-weight: 800;
@@ -294,18 +277,17 @@ onUnmounted(() => {
 }
 
 .hero-pitch {
-    margin-bottom: 24px;
+    margin-bottom: 28px;
     font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+    line-height: 1.6;
     color: var(--muted);
 }
 
-/* Même largeur que le terminal, deux boutons égaux */
 .hero-cta {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 12px;
+    gap: 16px;
     width: 100%;
-    margin-top: 16px;
 }
 
 .hero-cta .btn-primary-custom,
@@ -342,13 +324,8 @@ onUnmounted(() => {
     color: var(--accent);
 }
 
-/* ─── Droite : écran + avis ──────────────── */
 .preview {
     width: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 20px;
 }
 
 .preview-card {
@@ -379,41 +356,112 @@ onUnmounted(() => {
     opacity: 0;
 }
 
-/* ─── Avis ───────────────────────────────── */
-.reviews {
-    padding: 18px 20px 14px;
-    background: var(--surface);
-    border: 1px solid var(--border-md);
-    border-radius: 16px;
+/* ─── Écran 2 : terminal et présentation ─ */
+#hero-more {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    justify-content: center;
+    align-items: center;
+    gap: clamp(24px, 4vw, 48px);
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 96px 48px 120px;
+    background: var(--bg);
 }
 
-.reviews-head {
+.more-skills {
+    width: min(760px, 100%);
+}
+
+.terminal-intro h2 {
+    margin-bottom: 14px;
+    font-family: var(--ff-head);
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    color: var(--text);
+}
+
+.terminal-intro p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+/* ─── Avis compact ───────────────────────── */
+.reviews {
+    margin: 0 0 32px;
+    padding: 10px 18px;
+    border-radius: 14px;
+    background: rgba(30, 16, 64, 0.35);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(167, 139, 250, 0.18);
+}
+
+.review {
+    margin: 0;
+}
+
+/* Hauteur fixe = 3 lignes × line-height : la card garde toujours la même taille.
+   Si tu changes line-height, ajuste height (3 × line-height). */
+.review-text {
+    height: 4.8em;
+    margin: 0 0 14px;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--text);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.review-who {
     display: flex;
     align-items: center;
-    gap: 12px;
-    margin-bottom: 12px;
+    flex-wrap: wrap;
+    gap: 10px;
 }
 
-.reviews-label {
-    margin: 0 auto 0 0;
+.review-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
     font-family: var(--ff-mono);
     font-size: 0.68rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--lavender);
+    color: var(--accent);
+    background: var(--accent-subtle);
+    border: 1px solid var(--border-md);
+    border-radius: 50%;
 }
 
-.review-rating {
+.review-id {
     display: flex;
-    gap: 3px;
-    font-size: 0.7rem;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    font-size: 0.8rem;
+    line-height: 1.3;
+}
+
+.review-id strong {
+    font-weight: 600;
+    color: var(--text);
+}
+
+.review-status {
+    font-family: var(--ff-mono);
+    font-size: 0.66rem;
     color: var(--accent);
 }
 
+/* Pousse « lire l'avis », la source et la navigation à droite */
 .review-more {
+    margin-left: auto;
     padding: 0;
     font-family: var(--ff-mono);
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     color: var(--accent);
     background: none;
     border: none;
@@ -426,78 +474,23 @@ onUnmounted(() => {
     border-bottom-color: var(--accent);
 }
 
-.review {
-    margin: 0;
-}
-
-/* Hauteur fixe = 4 lignes : la card garde toujours la même taille */
-.review-text {
-    height: 6.2em;
-    margin: 0 0 14px;
-    font-size: 0.92rem;
-    line-height: 1.55;
-    color: var(--text);
-    display: -webkit-box;
-    -webkit-line-clamp: 4;
-    line-clamp: 4;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-}
-
-.review-who {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.review-avatar {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    width: 36px;
-    height: 36px;
-    font-family: var(--ff-mono);
-    font-size: 0.75rem;
-    color: var(--accent);
-    background: var(--accent-subtle);
-    border: 1px solid var(--border-md);
-    border-radius: 50%;
-}
-
-.review-id {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    min-width: 0;
-    font-size: 0.85rem;
-    line-height: 1.3;
-}
-
-.review-id strong {
-    font-weight: 600;
-    color: var(--text);
-}
-
-.review-status {
-    font-family: var(--ff-mono);
-    font-size: 0.7rem;
-    color: var(--accent);
-}
-
 .review-source {
-    margin-left: auto;
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 4px 10px;
+    padding: 2px 8px;
     font-family: var(--ff-mono);
-    font-size: 0.7rem;
+    font-size: 0.66rem;
     color: var(--muted);
     text-decoration: none;
     border: 1px solid var(--border-md);
     border-radius: 100px;
     transition: color 0.2s, border-color 0.2s;
+}
+
+/* Si « lire l'avis » est absent, c'est la source qui passe à droite */
+.review-who>.review-id+.review-source {
+    margin-left: auto;
 }
 
 a.review-source:hover,
@@ -506,50 +499,19 @@ a.review-source:focus-visible {
     border-color: var(--accent);
 }
 
-/* Mots-clés à gauche, navigation à droite, sur une seule ligne */
-.review-foot {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-top: 10px;
-}
-
-.review-tags {
-    display: flex;
-    flex: 1;
-    gap: 6px;
-    min-width: 0;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    overflow: hidden;
-}
-
-.review-tags li {
-    flex-shrink: 0;
-    padding: 3px 10px;
-    font-family: var(--ff-mono);
-    font-size: 0.66rem;
-    white-space: nowrap;
-    color: var(--lavender);
-    background: var(--accent-subtle);
-    border: 1px solid var(--border);
-    border-radius: 100px;
-}
-
 .review-nav {
     display: flex;
     flex-shrink: 0;
     align-items: center;
-    gap: 10px;
+    gap: 6px;
     font-family: var(--ff-mono);
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     color: var(--muted);
 }
 
 .review-nav button {
-    width: 28px;
-    height: 28px;
+    width: 24px;
+    height: 24px;
     color: var(--muted);
     background: transparent;
     border: 1px solid var(--border-md);
@@ -641,36 +603,54 @@ a.review-source:focus-visible {
 @media (max-width: 1024px) {
     #hero {
         grid-template-columns: 1fr;
+        align-items: start;
         gap: 56px;
         min-height: auto;
         padding: 150px 32px 72px;
     }
 
-    .preview {
-        max-width: 100%;
+    #hero-more {
+        padding: 40px 32px 96px;
+    }
+}
+
+@media (max-width: 1120px) {
+    #hero-more {
+        grid-template-columns: minmax(0, 760px);
+        gap: 28px;
+    }
+
+    .terminal-intro {
+        width: min(760px, 100%);
+        margin: 0 auto;
     }
 }
 
 @media (max-width: 600px) {
     #hero {
-        padding: 128px 18px 64px;
+        padding: 128px 18px 56px;
+    }
+
+    #hero-more {
+        padding: 24px 18px 72px;
+    }
+
+    .hero-pitch {
+        margin-bottom: 24px;
+    }
+
+    .reviews {
+        margin-bottom: 24px;
+        padding: 14px 14px 12px;
     }
 
     .hero-cta {
         grid-template-columns: 1fr;
     }
 
-    .review-who {
-        flex-wrap: wrap;
-    }
-
-    .review-source {
+    .review-more,
+    .review-who>.review-id+.review-source {
         margin-left: 0;
-    }
-
-    /* Le 3e mot-clé est masqué pour que la ligne ne déborde pas */
-    .review-tags li:nth-child(3) {
-        display: none;
     }
 
     .modal-scroll {

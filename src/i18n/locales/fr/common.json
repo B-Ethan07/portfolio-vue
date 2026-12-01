@@ -61,6 +61,8 @@
     "host": "ship",
     "placeholder": "tape une commande…",
     "welcome": "Bienvenue à bord.",
+    "introTitle": "À quoi sert ce terminal ?",
+    "introText": "Découvrez mon activité, mes clients, mes technologies et mon parcours.",
     "available": "Commandes disponibles :",
     "unknown": "commande inconnue : {cmd} (essaie « help »)",
     "hireMe": [

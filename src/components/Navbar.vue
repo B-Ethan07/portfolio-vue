@@ -68,12 +68,18 @@ nav {
   transition: background 0.4s, backdrop-filter 0.4s, padding 0.4s;
 }
 
+/* Fond translucide violet nuit : l'aurore reste visible derrière la nav
+   (avant : var(--nav-scrolled-bg), violet à 85 % d'opacité, qui la masquait) */
 nav.scrolled {
-  background: var(--nav-scrolled-bg);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: linear-gradient(to bottom, rgba(15, 7, 32, 0.65), rgba(15, 7, 32, 0.4));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   padding: 14px 48px;
   border-bottom: 1px solid var(--border);
+}
+
+:global(:root[data-theme='light']) nav.scrolled {
+  background: linear-gradient(to bottom, rgba(244, 244, 240, 0.82), rgba(244, 244, 240, 0.6));
 }
 
 .nav-logo {

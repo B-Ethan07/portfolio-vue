@@ -168,11 +168,13 @@ onBeforeUnmount(() => timers.forEach(clearTimeout))
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    background: var(--surface);
-    border: 1px solid var(--border-md);
+    background: rgba(30, 16, 64, 0.35);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(167, 139, 250, 0.18);
     border-radius: 16px;
+    box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.45);
     font-family: var(--ff-mono);
-    font-size: 0.82rem;
+    font-size: 0.88rem;
 }
 
 .term-head {
@@ -198,8 +200,10 @@ onBeforeUnmount(() => timers.forEach(clearTimeout))
     color: var(--muted);
 }
 
+/* Hauteur fixe : le terminal ne change plus de taille à chaque commande */
 .term-body {
-    flex: 1 1 240px;
+    flex: none;
+    height: 360px;
     min-height: 0;
     overflow-y: auto;
     padding: 14px 16px;

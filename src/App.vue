@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import Navbar from './components/Navbar.vue'
 import AppFooter from './components/AppFooter.vue'
-import StarField from './components/StarField.vue'
+import AuroraBackground from './components/AuroraBackground.vue'
 </script>
 
 <template>
-  <StarField />
+  <AuroraBackground />
   <Navbar />
   <div class="app-content">
     <RouterView />
