@@ -30,9 +30,8 @@ const AURORA_FRAME_MS = 1000 / 30 // 30 fps suffisent pour un mouvement lent
 
 // Rideaux ondulants, démarrant près de la nav (baseY bas = proche du haut de l'écran)
 const ribbons: Ribbon[] = [
-    { baseY: 0.08, amp: 0.06, speed: 0.25, height: 0.40, phase: 0.0, hueDark: 155, hueLight: 262 },
-    { baseY: 0.14, amp: 0.08, speed: 0.18, height: 0.36, phase: 2.1, hueDark: 270, hueLight: 275 },
-    { baseY: 0.04, amp: 0.05, speed: 0.30, height: 0.32, phase: 4.2, hueDark: 190, hueLight: 240 },
+
+    { baseY: 0.10, amp: 0.20, speed: 0.15, height: 0.30, phase: 0.5, hueDark: 270, hueLight: 275 },
 ]
 
 const wrap = (v: number, max: number) => ((v % max) + max) % max
