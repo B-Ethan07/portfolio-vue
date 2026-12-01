@@ -58,7 +58,7 @@
 
   "terminal": {
     "aria": "Terminal des compétences",
-    "host": "vaisseau",
+    "host": "ship",
     "placeholder": "tape une commande…",
     "welcome": "Bienvenue à bord.",
     "available": "Commandes disponibles :",
@@ -141,7 +141,13 @@
     "title": "Projets",
     "all": "Tous",
     "filterAria": "Filtrer les projets",
-    "view": "Voir le projet"
+    "view": "Voir le projet",
+    "categories": {
+      "training": "Formation",
+      "personal": "Projets personnels",
+      "freelance": "Freelance",
+      "company": "Entreprise"
+    }
   },
 
   "experience": {

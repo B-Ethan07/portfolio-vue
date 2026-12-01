@@ -3,6 +3,7 @@ export interface Project {
   slug: string;
   title: string;
   subtitle: string;
+  category: ProjectCategory;
   type:
     | "mobile"
     | "web fullstack"
@@ -21,6 +22,8 @@ export interface Project {
   year: string;
   color: string;
 }
+
+export type ProjectCategory = "training" | "personal" | "freelance" | "company";
 
 export interface ProjectLink {
   label: string;

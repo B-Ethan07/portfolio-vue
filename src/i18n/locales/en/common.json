@@ -141,7 +141,13 @@
     "title": "Projects",
     "all": "All",
     "filterAria": "Filter projects",
-    "view": "View project"
+    "view": "View project",
+    "categories": {
+      "training": "Training",
+      "personal": "Personal projects",
+      "freelance": "Freelance",
+      "company": "Company"
+    }
   },
 
   "experience": {

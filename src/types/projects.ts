@@ -7,6 +7,7 @@ export const PROJECT_BASES: ProjectBase[] = [
     id: "morphee",
     slug: "morphee",
     title: "Morphee",
+    category: "personal",
     type: "AI",
     tags: ["Express.js", "Ollama", "SQLite", "Electron", "Vue.js"],
     images: [
@@ -21,6 +22,7 @@ export const PROJECT_BASES: ProjectBase[] = [
     id: "bot-twitch",
     slug: "bot-twitch",
     title: "Bot Twitch",
+    category: "freelance",
     type: "bot/script",
     tags: ["Node.js", "Twitch/Youtube API", "SQLite"],
     images: [
@@ -35,6 +37,7 @@ export const PROJECT_BASES: ProjectBase[] = [
     id: "arcasolis-app",
     slug: "arcasolis-app",
     title: "ArcaSolis",
+    category: "personal",
     type: "desktop/mobile",
     tags: ["Flutter", "Node.js", "Express", "MySQL"],
     images: [
@@ -50,6 +53,7 @@ export const PROJECT_BASES: ProjectBase[] = [
     id: "inside-runway-app",
     slug: "inside-runway-app",
     title: "INSIDE RUNWAY",
+    category: "company",
     type: "mobile",
     tags: ["Flutter", "FastAPI", "AWS S3", "Firebase"],
     images: [
@@ -66,6 +70,7 @@ export const PROJECT_BASES: ProjectBase[] = [
     id: "inside-runway-landing",
     slug: "inside-runway-landing",
     title: "INSIDE RUNWAY · Landing",
+    category: "company",
     type: "web fullstack",
     tags: ["Next.js", "TypeScript", "Tailwind", "FastAPI"],
     images: [
@@ -87,6 +92,7 @@ export const PROJECT_BASES: ProjectBase[] = [
     id: "inside-runway-crm",
     slug: "inside-runway-crm",
     title: "INSIDE RUNWAY",
+    category: "company",
     type: "web fullstack",
     tags: ["React", "TypeScript", "FastAPI", "AWS S3", "Docker"],
     images: [
@@ -104,6 +110,7 @@ export const PROJECT_BASES: ProjectBase[] = [
     id: "zenquest",
     slug: "zenquest",
     title: "ZenQuest",
+    category: "personal",
     type: "web fullstack",
     tags: ["React", "TypeScript", "Express.js", "API REST"],
     images: [
@@ -127,6 +134,7 @@ export const PROJECT_BASES: ProjectBase[] = [
     id: "itsmetime",
     slug: "itsmetime",
     title: "IT'S ME TIME",
+    category: "company",
     type: "mobile",
     tags: ["Flutter", "FastAPI", "Docker", "React"],
     images: [
@@ -142,6 +150,7 @@ export const PROJECT_BASES: ProjectBase[] = [
     id: "cinezone",
     slug: "cinezone",
     title: "CineZone",
+    category: "training",
     type: "web fullstack",
     tags: ["Angular", "Express.js", "MySQL", "Bootstrap"],
     images: [
@@ -157,6 +166,7 @@ export const PROJECT_BASES: ProjectBase[] = [
     id: "factuzen",
     slug: "factuzen",
     title: "FactuZen",
+    category: "training",
     type: "web fullstack",
     tags: ["Symfony", "PHP", "Twig", "MySQL"],
     images: [
@@ -178,6 +188,7 @@ export const PROJECT_BASES: ProjectBase[] = [
     id: "educeasy",
     slug: "educeasy",
     title: "Educ'Easy",
+    category: "training",
     type: "web fullstack",
     tags: ["PHP", "MySQL", "JavaScript", "Bootstrap"],
     images: [

@@ -9,13 +9,17 @@ useReveal()
 const { t } = useI18n()
 const { projects, typeLabel } = useProjects()
 const ALL = '__all__'
-const categories = computed(() => [ALL, ...new Set(projects.value.map(typeLabel))])
+const CATEGORY_ORDER = ['training', 'personal', 'freelance', 'company']
+const categories = computed(() => [
+  ALL,
+  ...CATEGORY_ORDER.filter(category => projects.value.some(project => project.category === category)),
+])
 const active = ref(ALL)
 
 const visible = computed(() =>
   active.value === ALL
     ? projects.value
-    : projects.value.filter(p => typeLabel(p) === active.value),
+    : projects.value.filter(p => p.category === active.value),
 )
 
 const isMobile = p => p.type === 'mobile'
@@ -42,7 +46,7 @@ function cover(p) {
           <div v-if="categories.length > 2" class="filters" role="group" :aria-label="t('projectsPage.filterAria')">
             <button v-for="c in categories" :key="c" class="filter" :class="{ active: c === active }"
               :aria-pressed="c === active" @click="active = c">
-              {{ c === ALL ? t('projectsPage.all') : c }}
+              {{ c === ALL ? t('projectsPage.all') : t(`projectsPage.categories.${c}`) }}
             </button>
           </div>
         </div>
