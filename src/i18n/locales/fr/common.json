@@ -16,6 +16,7 @@
     "ctaProjects": "Voir mes projets",
     "ctaContact": "Me contacter",
     "pickProject": "Choisir un projet",
+    "scrollPrompt": "Défiler pour découvrir le terminal",
     "reviewsAria": "Avis",
     "reviewsLabel": "Ils en parlent",
     "rating": "Note : {n} sur 5",
@@ -62,7 +63,7 @@
     "placeholder": "tape une commande…",
     "welcome": "Bienvenue à bord.",
     "introTitle": "À quoi sert ce terminal ?",
-    "introText": "Découvrez mon activité, mes clients, mes technologies et mon parcours.",
+    "introText": "Découvrez mon activité, mes technologies et mon parcours.",
     "available": "Commandes disponibles :",
     "unknown": "commande inconnue : {cmd} (essaie « help »)",
     "hireMe": [

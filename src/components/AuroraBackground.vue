@@ -120,7 +120,6 @@ function drawAurora(t: number) {
             // Haut transparent, bord bas lumineux, qui s'efface juste après
             const g = actx.createLinearGradient(0, top, 0, top + len)
             g.addColorStop(0, `hsla(${hue}, ${sat}%, ${lightness}%, 0)`)
-            g.addColorStop(0.7, `hsla(${hue}, ${sat}%, ${lightness}%, ${peak * 0.45})`)
             g.addColorStop(0.94, `hsla(${hue}, ${sat + 5}%, ${lightness + 8}%, ${peak})`)
             g.addColorStop(1, `hsla(${hue}, ${sat + 5}%, ${lightness}%, 0)`)
 

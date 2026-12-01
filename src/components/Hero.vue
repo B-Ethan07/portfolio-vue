@@ -3,11 +3,16 @@ import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useProjects } from '@/composables/useProject'
 import { useMessages } from '@/composables/useMessages'
+import { useReveal } from '@/composables/useReveal'
 import SkillsTerminal from '@/components/SkillsTerminal.vue'
 import ShipScreen from '@/components/ShipScreen.vue'
 
 const { t } = useI18n()
 const { raw, str } = useMessages()
+useReveal()
+
+const showScrollCue = ref(true)
+let cueObserver = null
 
 const skills = computed(() =>
     raw('hero.skills').map(s => ({ title: str(s.title), detail: str(s.detail) })),
@@ -62,6 +67,16 @@ function pick(i) {
     start()
 }
 
+function scrollToTerminal() {
+    const terminal = document.getElementById('terminal')
+    if (!terminal) return
+
+    terminal.scrollIntoView({
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+        block: 'center',
+    })
+}
+
 const REVIEW_BASES = [
     {
         id: 'adonis',
@@ -111,9 +126,19 @@ watch(open, v => {
     else window.removeEventListener('keydown', onKey)
 })
 
-onMounted(start)
+onMounted(() => {
+    start()
+    const terminal = document.getElementById('terminal')
+    if (!terminal) return
+
+    cueObserver = new IntersectionObserver(([entry]) => {
+        showScrollCue.value = !entry.isIntersecting
+    })
+    cueObserver.observe(terminal)
+})
 onUnmounted(() => {
     stop()
+    cueObserver?.disconnect()
     document.body.style.overflow = ''
     window.removeEventListener('keydown', onKey)
 })
@@ -191,6 +216,11 @@ onUnmounted(() => {
                     </Transition>
                 </ShipScreen>
             </div>
+            <a class="scroll-cue" :class="{ 'is-hidden': !showScrollCue }" :aria-hidden="!showScrollCue"
+                href="#terminal" @click.prevent="scrollToTerminal">
+                <span>{{ t('hero.scrollPrompt') }}</span>
+                <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+            </a>
         </section>
 
         <!-- Écran 2 (au scroll) : terminal et présentation -->
@@ -198,8 +228,18 @@ onUnmounted(() => {
             <aside class="terminal-intro">
                 <h2>{{ t('terminal.introTitle') }}</h2>
                 <p>{{ t('terminal.introText') }}</p>
+                <div class="terminal-cta force-dark">
+                    <RouterLink to="/projects" class="btn-ghost" :aria-label="t('hero.ctaProjects')"
+                        :title="t('hero.ctaProjects')">
+                        <i class="fa-solid fa-folder-open" aria-hidden="true"></i>
+                    </RouterLink>
+                    <RouterLink to="/contact" class="btn-ghost" :aria-label="t('hero.ctaContact')"
+                        :title="t('hero.ctaContact')">
+                        <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                    </RouterLink>
+                </div>
             </aside>
-            <div class="more-skills">
+            <div id="terminal" class="more-skills reveal">
                 <SkillsTerminal :skills="skills" />
             </div>
         </section>
@@ -237,6 +277,7 @@ onUnmounted(() => {
 
 /* ─── Écran 1 : identité + avis + projets ───────── */
 #hero {
+    position: relative;
     display: grid;
     grid-template-columns: 1fr 1fr;
     align-items: center;
@@ -261,9 +302,10 @@ onUnmounted(() => {
     font-family: var(--ff-mono);
     font-size: 0.78rem;
     color: var(--accent);
-    background: var(--accent-subtle);
-    border: 1px solid var(--border-md);
     border-radius: 100px;
+    background: rgba(30, 16, 64, 0.35);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(167, 139, 250, 0.18);
 }
 
 .hero-name {
@@ -346,6 +388,42 @@ onUnmounted(() => {
     transition: filter 0.2s;
 }
 
+.scroll-cue {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--muted);
+    font-family: var(--ff-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    transform: translateX(-50%);
+    animation: scroll-cue-bob 1.8s ease-in-out infinite;
+    transition: opacity 0.25s ease, visibility 0s;
+}
+
+.scroll-cue.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    animation-play-state: paused;
+    transition: opacity 0.25s ease, visibility 0s linear 0.25s;
+}
+
+.scroll-cue:hover,
+.scroll-cue:focus-visible {
+    color: var(--accent);
+}
+
+@keyframes scroll-cue-bob {
+    50% {
+        transform: translate(-50%, 4px);
+    }
+}
+
 .fade-enter-active,
 .fade-leave-active {
     transition: opacity 0.25s;
@@ -365,12 +443,14 @@ onUnmounted(() => {
     gap: clamp(24px, 4vw, 48px);
     max-width: 1280px;
     margin: 0 auto;
-    padding: 96px 48px 120px;
+    padding: 48px 48px 200px;
     background: var(--bg);
+    scroll-margin-top: 80px;
 }
 
 .more-skills {
     width: min(760px, 100%);
+    scroll-margin: 80px 0;
 }
 
 .terminal-intro h2 {
@@ -383,6 +463,40 @@ onUnmounted(() => {
 .terminal-intro p {
     color: var(--muted);
     line-height: 1.7;
+}
+
+.terminal-cta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: auto;
+    margin-top: 24px;
+}
+
+.terminal-cta .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    color: var(--accent);
+    background: rgba(30, 16, 64, 0.35);
+    border: 1px solid rgba(167, 139, 250, 0.18);
+    border-radius: 50%;
+    font-size: 1rem;
+    letter-spacing: 0;
+    text-decoration: none;
+    text-transform: none;
+    transition: color 0.2s, background 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.terminal-cta .btn-ghost:hover,
+.terminal-cta .btn-ghost:focus-visible {
+    color: var(--accent);
+    background: var(--accent-subtle);
+    border-color: var(--accent);
+    transform: translateY(-2px);
 }
 
 /* ─── Avis compact ───────────────────────── */
@@ -610,7 +724,7 @@ a.review-source:focus-visible {
     }
 
     #hero-more {
-        padding: 40px 32px 96px;
+        padding: 40px 32px 160px;
     }
 }
 
@@ -632,7 +746,7 @@ a.review-source:focus-visible {
     }
 
     #hero-more {
-        padding: 24px 18px 72px;
+        padding: 24px 18px 120px;
     }
 
     .hero-pitch {
@@ -655,6 +769,27 @@ a.review-source:focus-visible {
 
     .modal-scroll {
         padding: 36px 20px 22px;
+    }
+}
+
+:global(html) {
+    scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :global(html) {
+        scroll-behavior: auto;
+    }
+
+    .scroll-cue {
+        animation: none;
+        transition: none;
+    }
+
+    .more-skills.reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
     }
 }
 </style>
