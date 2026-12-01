@@ -2,10 +2,8 @@
 import { ref, onMounted, onUnmounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useTheme } from '@/composables/useTheme'
-import { useSound } from '@/composables/useSound'
 
 const { t, locale } = useI18n()
-const { enabled: soundOn, toggle: toggleSound } = useSound()
 const { theme, toggleTheme } = useTheme()
 const scrolled = ref(false)
 const menuOpen = ref(false)
@@ -52,10 +50,6 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
       <button class="theme-toggle" @click="toggleTheme"
         :aria-label="theme === 'dark' ? t('nav.themeToLight') : t('nav.themeToDark')" :aria-pressed="theme === 'dark'">
         <i :class="theme === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon'"></i>
-      </button>
-      <button class="theme-toggle" @click="toggleSound" :aria-label="soundOn ? t('nav.soundOff') : t('nav.soundOn')"
-        :aria-pressed="soundOn">
-        <i :class="soundOn ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark'"></i>
       </button>
       <button class="burger" @click="menuOpen = !menuOpen" :aria-expanded="menuOpen" :aria-label="t('nav.menu')">
         <span></span><span></span><span></span>

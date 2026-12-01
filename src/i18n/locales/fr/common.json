@@ -7,21 +7,7 @@
     "menu": "Menu",
     "themeToLight": "Activer le mode clair",
     "themeToDark": "Activer le mode sombre",
-    "soundOff": "Couper le son",
-    "soundOn": "Activer le son",
     "switchLang": "Passer le site en anglais"
-  },
-
-  "boot": {
-    "aria": "Chargement",
-    "skip": "cliquer pour passer",
-    "lines": [
-      "EB-OS v1.0 — initialisation",
-      "Vérification des systèmes ........ OK",
-      "Chargement des modules ........... OK",
-      "Calibrage des étoiles ............ OK",
-      "Liaison établie · Lyon"
-    ]
   },
 
   "hero": {

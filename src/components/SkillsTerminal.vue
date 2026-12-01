@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { ref, onMounted, onBeforeUnmount, nextTick, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useSound } from '@/composables/useSound'
 import { useProjects } from '@/composables/useProject'
 import { useMessages } from '@/composables/useMessages'
 
@@ -10,7 +9,6 @@ const props = defineProps<{ skills: { title: string; detail?: string }[] }>()
 const { t, locale } = useI18n()
 const { raw, str, strs } = useMessages()
 const { projects } = useProjects()
-const { click, beep } = useSound()
 
 /**
  *  cmd  : commande tapée          (a = commande)
@@ -90,7 +88,6 @@ function print(out: Line[]) {
         timers.push(
             window.setTimeout(() => {
                 lines.value.push(line)
-                if (i === 0) beep()
                 scrollDown()
                 if (i === out.length - 1) busy.value = false
             }, 90 * (i + 1)),
@@ -101,7 +98,6 @@ function print(out: Line[]) {
 function run(rawCmd: string) {
     const cmd = rawCmd.trim().toLowerCase().replace(/\s+/g, ' ')
     if (!cmd || busy.value) return
-    click()
     const id = ALIASES[cmd]
     if (id === 'clear') {
         lines.value = []

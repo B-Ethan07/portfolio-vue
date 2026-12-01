@@ -7,21 +7,7 @@
     "menu": "Menu",
     "themeToLight": "Switch to light mode",
     "themeToDark": "Switch to dark mode",
-    "soundOff": "Mute sound",
-    "soundOn": "Turn sound on",
     "switchLang": "Switch the site to French"
-  },
-
-  "boot": {
-    "aria": "Loading",
-    "skip": "click to skip",
-    "lines": [
-      "EB-OS v1.0 — initializing",
-      "Checking systems ................. OK",
-      "Loading modules .................. OK",
-      "Calibrating stars ................ OK",
-      "Link established · Lyon"
-    ]
   },
 
   "hero": {
