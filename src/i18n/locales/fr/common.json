@@ -218,6 +218,27 @@
       "tools": "Outils"
     }
   },
+  "footer": {
+    "copy": "© 2026 Ethan Boulard · Tous droits réservés",
+    "legal": "Mentions légales",
+    "madeWith": "Fait avec",
+    "hostedOn": "hébergé sur"
+  },
+
+  "legal": {
+    "title": "Mentions légales",
+    "close": "Fermer les mentions légales",
+    "publisherTitle": "Éditeur du site",
+    "contact": "Contact :",
+    "hostTitle": "Hébergeur",
+    "dataTitle": "Données personnelles et cookies",
+    "dataText": "Ce site ne collecte aucune donnée personnelle : il n'y a ni formulaire, ni compte, ni base de données, ni outil de mesure d'audience. Il ne dépose aucun cookie. C'est pourquoi il n'affiche pas de bandeau de consentement.",
+    "emailText": "Si tu m'écris par e-mail, ton message et ton adresse ne sont utilisés que pour te répondre. Tu peux demander leur suppression à tout moment à l'adresse ci-dessus.",
+    "thirdTitle": "Services tiers",
+    "thirdText": "Les icônes sont chargées depuis le CDN de Font Awesome. Comme pour toute ressource externe, ton adresse IP est visible de ce prestataire lors du chargement de la page. Les liens vers d'autres sites (Gmail, GitHub, LinkedIn…) ouvrent des services dont les règles de confidentialité sont propres à chacun.",
+    "ipTitle": "Propriété intellectuelle",
+    "ipText": "Les textes, visuels et le code de ce site sont la propriété d'Ethan Boulard, sauf mention contraire. Toute reproduction sans autorisation est interdite."
+  },
 
   "contact": {
     "title": "Contact",

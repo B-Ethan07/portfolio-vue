@@ -386,6 +386,27 @@
     "prev": "Previous",
     "next": "Next"
   },
+  "footer": {
+    "copy": "© 2026 Ethan Boulard · All rights reserved",
+    "legal": "Legal notice",
+    "madeWith": "Built with",
+    "hostedOn": "hosted on"
+  },
+
+  "legal": {
+    "title": "Legal notice",
+    "close": "Close the legal notice",
+    "publisherTitle": "Site publisher",
+    "contact": "Contact:",
+    "hostTitle": "Hosting provider",
+    "dataTitle": "Personal data and cookies",
+    "dataText": "This site does not collect any personal data: there is no form, account, database or analytics tool. It does not set any cookies, which is why it does not display a consent banner.",
+    "emailText": "If you email me, your message and address are used only to reply to you. You can ask me to delete them at any time at the address above.",
+    "thirdTitle": "Third-party services",
+    "thirdText": "Icons are loaded from the Font Awesome CDN. As with any external resource, your IP address is visible to that provider when the page loads. Links to other sites (Gmail, GitHub, LinkedIn…) open services with their own privacy policies.",
+    "ipTitle": "Intellectual property",
+    "ipText": "The texts, visuals and code of this site belong to Ethan Boulard unless stated otherwise. Any reproduction without permission is prohibited."
+  },
   "notFound": {
     "title": "Page not found",
     "text": "This page doesn't exist or has been moved.",
