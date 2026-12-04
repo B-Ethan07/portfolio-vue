@@ -1,4 +1,17 @@
 {
+  "seo": {
+    "homeTitle": "Développeur logiciel à Lyon | Ethan Boulard",
+    "homeDescription": "Développeur logiciel à Lyon, Ethan Boulard recherche un CDI ou CDD. Projets full-stack web et mobile, applications Flutter et expériences.",
+    "experienceTitle": "Expérience | Ethan Boulard, développeur logiciel",
+    "experienceDescription": "Découvrez le parcours, les expériences et les compétences d’Ethan Boulard, développeur logiciel full-stack web et mobile à Lyon.",
+    "projectsTitle": "Projets web et mobile | Ethan Boulard",
+    "projectsDescription": "Découvrez les projets web, mobiles et full-stack réalisés par Ethan Boulard : applications Flutter, sites web et outils numériques.",
+    "projectTitle": "{name} | Projet d’Ethan Boulard",
+    "contactTitle": "Contacter Ethan Boulard | Développeur logiciel",
+    "contactDescription": "Contactez Ethan Boulard, développeur logiciel full-stack web et mobile à Lyon, pour une opportunité de CDI ou CDD.",
+    "notFoundTitle": "Page introuvable | Ethan Boulard",
+    "notFoundDescription": "La page demandée est introuvable."
+  },
   "nav": {
     "home": "Accueil",
     "experience": "Expérience",
@@ -11,8 +24,8 @@
   },
 
   "hero": {
-    "tag": "Disponible · Lyon",
-    "pitch": "Développeur Web & Mobile.",
+    "tag": "Recherche CDI / CDD · Lyon",
+    "pitch": "Développeur logiciel · Full-stack web & mobile.",
     "ctaProjects": "Voir mes projets",
     "ctaContact": "Me contacter",
     "pickProject": "Choisir un projet",

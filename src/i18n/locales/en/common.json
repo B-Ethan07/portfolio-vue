@@ -1,4 +1,17 @@
 {
+  "seo": {
+    "homeTitle": "Software Developer in Lyon | Ethan Boulard",
+    "homeDescription": "Software Developer in Lyon seeking a permanent or fixed-term role. Full-stack web and mobile projects, Flutter apps and professional experience.",
+    "experienceTitle": "Experience | Ethan Boulard, Software Developer",
+    "experienceDescription": "Explore the experience and skills of Ethan Boulard, a full-stack web and mobile Software Developer based in Lyon, France.",
+    "projectsTitle": "Web and mobile projects | Ethan Boulard",
+    "projectsDescription": "Explore web, mobile and full-stack projects by Ethan Boulard, including Flutter apps, websites and digital tools.",
+    "projectTitle": "{name} | Project by Ethan Boulard",
+    "contactTitle": "Contact Ethan Boulard | Software Developer",
+    "contactDescription": "Contact Ethan Boulard, a full-stack web and mobile Software Developer in Lyon, France, about a permanent or fixed-term role.",
+    "notFoundTitle": "Page not found | Ethan Boulard",
+    "notFoundDescription": "The requested page could not be found."
+  },
   "nav": {
     "home": "Home",
     "experience": "Experience",
@@ -11,8 +24,8 @@
   },
 
   "hero": {
-    "tag": "Available · Lyon",
-    "pitch": "Web & Mobile Developer.",
+    "tag": "Open to permanent / fixed-term roles · Lyon",
+    "pitch": "Software Developer · Full-Stack Web & Mobile.",
     "ctaProjects": "See my projects",
     "ctaContact": "Contact me",
     "pickProject": "Choose a project",
